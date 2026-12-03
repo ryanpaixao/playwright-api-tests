@@ -28,9 +28,10 @@ async function getToken(request: APIRequestContext) {
   });
 
   expect(res.ok()).toBeTruthy();
+  const body = await res.json();
+  expect(body, 'login failed: ' + JSON.stringify(body)).toHaveProperty('token');
 
-  const { token } = await res.json();
-  return token as string;
+  return body.token as string;
 }
 
 test.describe('Booking API', () => {
