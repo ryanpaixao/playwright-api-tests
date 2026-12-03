@@ -23,7 +23,7 @@ async function getToken(request: APIRequestContext) {
   const res = await request.post('/auth', {
     data: { 
       username: 'admin',
-      pasword: 'password123'
+      password: 'password123'
     }
   });
 
@@ -64,6 +64,7 @@ test.describe('Booking API', () => {
     // Act
     const res = await request.put(`/booking/${bookingid}`, {
       headers: { Cookie: `token=${token}` },
+      // headers: { Authorization: 'Basic YWRtaW46cGFzc3dvcmQxMjM=' }, // base64 encoded "admin:password123"
       data: updated,
     });
 
