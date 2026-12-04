@@ -13,8 +13,8 @@ API test suite for the [Restful Booker](https://restful-booker.herokuapp.com) pr
 `POST /auth` returns **200 OK** with `{ "reason": "Bad credentials" }` on failed login, so a status-code check alone gives a false pass. The suite asserts on the response body to catch this.
 
 ## Run it
-`npm install`
-`npx playwright test`
+- `npm install`
+- `npx playwright test`
 
 ## Structure
 - `tests/`: specs
