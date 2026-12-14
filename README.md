@@ -1,5 +1,7 @@
 # playwright-api-tests
 
+![Playwright Tests](https://github.com/ryanpaixao/playwright-api-tests/actions/workflows/playwright.yml/badge.svg)
+
 API test suite for the [Restful Booker](https://restful-booker.herokuapp.com) practice API, built with Playwright and TypeScript.
 
 
@@ -21,5 +23,4 @@ API test suite for the [Restful Booker](https://restful-booker.herokuapp.com) pr
 - `support/`: test data and API helpers
 
 ## Next up
-- GitHub Actions CI on every push
 - Playwright fixtures for auth and setup/teardown
