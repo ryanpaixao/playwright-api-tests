@@ -23,7 +23,4 @@ An early CI run took **28 minutes**, though the tests themselves ran in 3 second
 
 ## Structure
 - `tests/`: specs
-- `support/`: test data and API helpers
-
-## Next up
-- Playwright fixtures for auth and setup/teardown
+- `support/`: test data, API helpers, and Playwright fixtures (auth + setup/teardown)

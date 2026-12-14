@@ -1,38 +1,5 @@
-import { test, expect, APIRequestContext } from '@playwright/test';
-
-const newBooking = {
-  firstname: 'Ryan',
-  lastname: 'Tester',
-  totalprice: 150,
-  depositpaid: true,
-  bookingdates: {
-    checkin: '2027-01-10',
-    checkout: '2027-01-15'
-  },
-  additionalneeds: 'Breakfast'
-};
-
-async function createBooking(request: APIRequestContext) {
-  const res = await request.post('/booking', { data: newBooking });
-
-  expect(res.ok()).toBeTruthy();
-  return res.json(); // { bookingid, booking }
-}
-
-async function getToken(request: APIRequestContext) {
-  const res = await request.post('/auth', {
-    data: { 
-      username: 'admin',
-      password: 'password123'
-    }
-  });
-
-  expect(res.ok()).toBeTruthy();
-  const body = await res.json();
-  expect(body, 'login failed: ' + JSON.stringify(body)).toHaveProperty('token');
-
-  return body.token as string;
-}
+import { test, expect } from '../support/fixtures';
+import { newBooking, createBooking } from '../support/booking-api';
 
 test.describe('Booking API', () => {
   test('GET /booking returns a list of booking ids', async ({ request }) => {
@@ -52,10 +19,8 @@ test.describe('Booking API', () => {
     expect(booking).toMatchObject(newBooking);
   });
 
-  test('PUT /booking/:id updates a booking with an auth token', async ({ request }) => {
+  test('PUT /booking/:id updates a booking with an auth token', async ({ request, booking, authToken }) => {
     // Arrange: each test creates its own data, so tests don't depend on each other
-    const { bookingid } = await createBooking(request);
-    const token = await getToken(request);
     const updated = {
       ...newBooking,
       firstname: 'Updated',
@@ -63,9 +28,8 @@ test.describe('Booking API', () => {
     };
 
     // Act
-    const res = await request.put(`/booking/${bookingid}`, {
-      headers: { Cookie: `token=${token}` },
-      // headers: { Authorization: 'Basic YWRtaW46cGFzc3dvcmQxMjM=' }, // base64 encoded "admin:password123"
+    const res = await request.put(`/booking/${booking.bookingid}`, {
+      headers: { Cookie: `token=${authToken}` },
       data: updated,
     });
 
