@@ -2,6 +2,8 @@
 
 ![Playwright Tests](https://github.com/ryanpaixao/playwright-api-tests/actions/workflows/playwright.yml/badge.svg)
 
+![Playwright HTML report showing all Restful Booker API tests passing](docs/images/playwright-report.png)
+
 API test suite for the [Restful Booker](https://restful-booker.herokuapp.com) practice API, built with Playwright and TypeScript.
 
 

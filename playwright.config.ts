@@ -39,7 +39,7 @@ export default defineConfig({
   /* Configure projects for major browsers */
   projects: [
     {
-      name: 'api'
+      name: 'playwright-api-tests'
     },
     // {
     //   name: 'chromium',
